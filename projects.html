@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects - Alok Singh</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #161b22;
+    --green: #39d353;
+    --green-dim: #1a6b28;
+    --cyan: #58d4f5;
+    --orange: #f08a2e;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --border: rgba(48,54,61,0.8);
+    --glow: 0 0 20px rgba(57,211,83,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 20;
+  }
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(57,211,83,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,211,83,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 30;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,12,16,0.88);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a::before {
+    content: '// ';
+    color: var(--green-dim);
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--green); }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8rem 3rem 4rem;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--green-dim);
+  }
+  h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(57,211,83,0.65);
+  }
+  .intro {
+    max-width: 720px;
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .btn-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.75rem 1.35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn.primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: #000;
+    font-weight: 700;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: var(--glow);
+  }
+  .btn.primary:hover { color: #000; background: #5ef07a; }
+  .project-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 4rem;
+  }
+  .project-card,
+  .project-shell,
+  .detail-panel {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .project-card {
+    padding: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green-dim);
+    box-shadow: var(--glow);
+  }
+  .project-card .icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(57,211,83,0.08);
+    border: 1px solid rgba(57,211,83,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .project-card h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+  .project-shell {
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,0.35);
+  }
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .term-dots { display: flex; gap: 0.45rem; }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .term-dot:nth-child(1) { background: #ff5f57; }
+  .term-dot:nth-child(2) { background: #febc2e; }
+  .term-dot:nth-child(3) { background: #28c840; }
+  .project-content {
+    padding: 2rem;
+    display: grid;
+    gap: 2rem;
+  }
+  .project-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+  .project-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.05;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .project-summary {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.35rem;
+  }
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .stack-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.67rem;
+    color: var(--cyan);
+    background: rgba(88,212,245,0.06);
+    border: 1px solid rgba(88,212,245,0.18);
+    padding: 0.28rem 0.55rem;
+    border-radius: 2px;
+  }
+  .video-panel {
+    border: 1px solid var(--border);
+    background: #05080b;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .video-label {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  video,
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 0;
+  }
+  .video-actions {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--border);
+    background: rgba(5,8,11,0.92);
+  }
+  .video-actions a {
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .video-actions a:hover { color: var(--green); }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .detail-panel {
+    background: rgba(13,17,23,0.72);
+    padding: 1.25rem;
+  }
+  .detail-panel h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+  .detail-panel p,
+  .detail-panel li {
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 0.92rem;
+  }
+  ul { padding-left: 1.1rem; }
+  li + li { margin-top: 0.45rem; }
+  .architecture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
+  .node {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    border: 1px solid rgba(57,211,83,0.18);
+    background: rgba(57,211,83,0.07);
+    padding: 0.45rem 0.6rem;
+    border-radius: 2px;
+  }
+  .arrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+  }
+  .screenshot-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.7rem;
+  }
+  .shot {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(88,212,245,0.16);
+    background: rgba(88,212,245,0.04);
+    border-radius: 4px;
+    padding: 0.75rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .placeholder-link {
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-decoration: none;
+  }
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+  }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    main { padding: 7rem 1.25rem 3rem; }
+    .project-content { padding: 1.1rem; }
+    .project-hero,
+    .info-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span>~/</span>devops-fresher</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">about</a></li>
+    <li><a href="index.html#skills">skills</a></li>
+    <li><a href="projects.html" class="active">projects</a></li>
+    <li><a href="index.html#contact">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="section-label">03 - all projects</div>
+  <h1>Project <span>Archive.</span></h1>
+  <p class="intro">
+    A dedicated place for deployment work, cloud experiments, automation builds, and proof-of-work walkthroughs.
+    Click any project to jump into its full write-up.
+  </p>
+  <div class="btn-row">
+    <a class="btn primary" href="#cloud-chatbot">Open Chatbot Deployment</a>
+    <a class="btn" href="#cicd-pipeline">Open Parallel CI/CD</a>
+    <a class="btn" href="index.html">Back Home</a>
+  </div>
+
+  <section class="project-index" aria-label="Project list">
+    <a class="project-card" href="#cloud-chatbot">
+      <div class="icon">☁</div>
+      <h2>Cloud-Based Chatbot Deployment</h2>
+      <p>Dockerized Node.js chatbot deployed on AWS ECS Fargate with ECR and ALB.</p>
+    </a>
+    <a class="project-card" href="#cicd-pipeline">
+      <div class="icon">CI</div>
+      <h2>Parallel Deployment CI/CD with Jenkins</h2>
+      <p>Jenkins webhook pipeline deploying the same app to EC2 NGINX and S3 in parallel.</p>
+    </a>
+    <a class="project-card" href="#more-projects">
+      <div class="icon">🏗</div>
+      <h2>AWS Infrastructure with Terraform</h2>
+      <p>VPC, subnets, security groups, ALB, and autoscaling resources as code.</p>
+    </a>
+    <a class="project-card" href="#more-projects">
+      <div class="icon">📊</div>
+      <h2>Monitoring Stack</h2>
+      <p>Prometheus, Grafana, Docker Compose, and alerting setup.</p>
+    </a>
+  </section>
+
+  <article class="project-shell" id="cloud-chatbot">
+    <div class="project-top">
+      <div class="term-dots">
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+      </div>
+      <span>cloud-chatbot-deployment/readme.md</span>
+    </div>
+
+    <div class="project-content">
+      <div class="project-hero">
+        <div>
+          <div class="eyebrow">Featured DevOps Deployment</div>
+          <div class="project-title">Cloud-Based Chatbot Deployment using Docker & AWS ECS</div>
+          <p class="project-summary">
+            Complete deployment lifecycle of a Node.js chatbot application using containerization and AWS cloud services.
+            The app is containerized with Docker, stored in AWS ECR, deployed using ECS Fargate, and exposed publicly through an Application Load Balancer.
+          </p>
+          <div class="stack-tags">
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">TensorFlow.js</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">AWS ECR</span>
+            <span class="stack-tag">AWS ECS Fargate</span>
+            <span class="stack-tag">Application Load Balancer</span>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="video-label">Live Deployment Walkthrough Video</div>
+          <iframe
+            width="100%"
+            height="500"
+            src="https://www.youtube.com/embed/yD-eibNrgOM?rel=0&amp;modestbranding=1"
+            title="Cloud-Based Chatbot Deployment walkthrough"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <div class="video-actions">
+            <a href="https://youtu.be/yD-eibNrgOM" target="_blank" rel="noopener noreferrer">Open video on YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <section class="detail-panel">
+          <h3>Objective</h3>
+          <p>To understand and implement end-to-end deployment of a containerized application from local development to a scalable cloud environment using AWS services.</p>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Features</h3>
+          <ul>
+            <li>Containerized Node.js chatbot application.</li>
+            <li>Deployed using AWS ECS Fargate for serverless execution.</li>
+            <li>Integrated Application Load Balancer for public access.</li>
+            <li>Scalable and cloud-native architecture.</li>
+            <li>End-to-end DevOps workflow implementation.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Architecture</h3>
+          <div class="architecture">
+            <span class="node">Local Machine</span><span class="arrow">-&gt;</span>
+            <span class="node">Docker</span><span class="arrow">-&gt;</span>
+            <span class="node">AWS ECR</span><span class="arrow">-&gt;</span>
+            <span class="node">ECS Cluster</span><span class="arrow">-&gt;</span>
+            <span class="node">ECS Service</span><span class="arrow">-&gt;</span>
+            <span class="node">ALB</span><span class="arrow">-&gt;</span>
+            <span class="node">End User</span>
+          </div>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Learnings</h3>
+          <ul>
+            <li>Practical understanding of Docker image creation and management.</li>
+            <li>Experience with AWS container services such as ECR and ECS.</li>
+            <li>Configuring load balancer and networking in cloud.</li>
+            <li>Debugging deployment issues such as health checks, ports, and security groups.</li>
+            <li>Understanding of end-to-end DevOps workflow.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Future Enhancements</h3>
+          <ul>
+            <li>Add custom domain using Route 53.</li>
+            <li>Enable HTTPS using AWS ACM.</li>
+            <li>Implement CI/CD pipeline using GitHub Actions.</li>
+            <li>Integrate database such as DynamoDB or MongoDB.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Additional Links</h3>
+          <div class="link-row">
+            <a class="placeholder-link" href="https://github.com/AlokSingh-dotcom/CHATBOT-DEPLOYMENT.git">https://github.com/AlokSingh-dotcom/CHATBOT-DEPLOYMENT.git</a>
+          </div>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Author</h3>
+          <p>Alok Singh</p>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="project-shell" id="cicd-pipeline" style="margin-top:3rem;">
+    <div class="project-top">
+      <div class="term-dots">
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+      </div>
+      <span>parallel-deployment-cicd-jenkins/readme.md</span>
+    </div>
+
+    <div class="project-content">
+      <div class="project-hero">
+        <div>
+          <div class="eyebrow">Jenkins Distributed CI/CD</div>
+          <div class="project-title">Parallel Deployment CI/CD with Jenkins</div>
+          <p class="project-summary">
+            Complete CI/CD automation pipeline using Jenkins, GitHub Webhooks, AWS EC2, Amazon S3, and NGINX. A single Git push triggers Jenkins and deploys the same frontend application simultaneously to an EC2-hosted NGINX web server and an Amazon S3 static website bucket.
+          </p>
+          <div class="stack-tags">
+            <span class="stack-tag">Jenkins</span>
+            <span class="stack-tag">GitHub Webhooks</span>
+            <span class="stack-tag">Jenkins Agent</span>
+            <span class="stack-tag">AWS EC2</span>
+            <span class="stack-tag">Amazon S3</span>
+            <span class="stack-tag">NGINX</span>
+            <span class="stack-tag">AWS CLI</span>
+            <span class="stack-tag">Pipeline as Code</span>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="video-label">Parallel Deployment Walkthrough Video</div>
+          <iframe
+            width="100%"
+            height="500"
+            src="https://www.youtube.com/embed/Vd6K4y4Qv1Y?rel=0&amp;modestbranding=1"
+            title="Parallel Deployment CI/CD walkthrough"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <div class="video-actions">
+            <a href="https://youtu.be/Vd6K4y4Qv1Y" target="_blank" rel="noopener noreferrer">Open video on YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <section class="detail-panel">
+          <h3>Objective</h3>
+          <p>To implement a real-world parallel deployment architecture where one code push automatically updates two hosting targets: an EC2 server running NGINX and an Amazon S3 bucket configured for static website hosting.</p>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Project Structure</h3>
+          <ul>
+            <li><strong>index.html</strong> contains the frontend web application.</li>
+            <li><strong>Jenkinsfile</strong> contains the complete Pipeline as Code configuration.</li>
+            <li>The Jenkinsfile defines webhook-triggered execution, parallel stages, NGINX deployment commands, and AWS S3 upload commands.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Architecture</h3>
+          <div class="architecture">
+            <span class="node">GitHub Push</span><span class="arrow">-&gt;</span>
+            <span class="node">Webhook</span><span class="arrow">-&gt;</span>
+            <span class="node">Jenkins Master</span><span class="arrow">-&gt;</span>
+            <span class="node">agentdeploy</span><span class="arrow">-&gt;</span>
+            <span class="node">Parallel Stages</span><span class="arrow">-&gt;</span>
+            <span class="node">EC2 + NGINX</span><span class="arrow">+</span>
+            <span class="node">S3 Static Website</span>
+          </div>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Features</h3>
+          <ul>
+            <li>GitHub webhook automatically triggers Jenkins after every code push.</li>
+            <li>Jenkins Master manages the dashboard, workspace, webhook trigger, and pipeline orchestration.</li>
+            <li>Dedicated Jenkins Agent node named <strong>agentdeploy</strong> executes deployment stages.</li>
+            <li>Parallel Jenkins stages deploy the same app to EC2 NGINX and Amazon S3 at the same time.</li>
+            <li>AWS CLI on the deployment node uploads the application to the S3 static website bucket.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Live Workflow</h3>
+          <ul>
+            <li>Open the current application from the EC2 NGINX endpoint.</li>
+            <li>Open the same application from the Amazon S3 website endpoint.</li>
+            <li>Update <strong>index.html</strong>, then run git add, git commit, and git push.</li>
+            <li>GitHub sends the webhook request and Jenkins starts the pipeline automatically.</li>
+            <li>After the pipeline completes, both EC2 and S3 versions show the updated application.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Learnings</h3>
+          <ul>
+            <li>Configured Jenkins distributed architecture with a separate deployment agent.</li>
+            <li>Integrated GitHub repository changes with Jenkins using webhooks and Pipeline from SCM.</li>
+            <li>Implemented Jenkins Pipeline as Code with parallel deployment stages.</li>
+            <li>Deployed a frontend app to NGINX on AWS EC2 and Amazon S3 static website hosting.</li>
+            <li>Used AWS CLI for automated deployment from the Jenkins agent node.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>GitHub Repository</h3>
+          <div class="link-row">
+            <a class="placeholder-link" href="https://github.com/AlokSingh-dotcom/forparalleldeploy.git">https://github.com/AlokSingh-dotcom/forparalleldeploy.git</a>
+          </div>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Future Enhancements</h3>
+          <ul>
+            <li>Add deployment notifications for successful and failed Jenkins builds.</li>
+            <li>Add branch-based environments for staging and production releases.</li>
+            <li>Store deployment credentials in Jenkins credentials manager with tighter IAM permissions.</li>
+            <li>Add rollback steps for EC2 and S3 deployments.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Author</h3>
+          <p>Alok Singh</p>
+        </section>
+      </div>
+    </div>
+  </article>
+  <section class="project-index" id="more-projects" style="margin-top:3rem; margin-bottom:0;">
+    <a class="project-card" href="index.html#projects">
+      <div class="icon">⚙</div>
+      <h2>More Projects</h2>
+      <p>More project write-ups can be added here with the same detailed format.</p>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <p>2026 - DevOps Portfolio</p>
+  <p>Cloud, Jenkins, and automation projects by Alok Singh</p>
+</footer>
+</body>
+</html>
