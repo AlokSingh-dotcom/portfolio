@@ -425,13 +425,18 @@
     Click any project to jump into its full write-up.
   </p>
   <div class="btn-row">
+    <a class="btn primary" href="#municipal-complaint-system">Open Municipal AI System</a>
     <a class="btn primary" href="#cloud-chatbot">Open Chatbot Deployment</a>
     <a class="btn" href="#cicd-pipeline">Open Parallel CI/CD</a>
     <a class="btn" href="index.html">Back Home</a>
   </div>
 
   <section class="project-index" aria-label="Project list">
-    <a class="project-card" href="#cloud-chatbot">
+    <a class="project-card" href="#municipal-complaint-system">
+      <div class="icon">AI</div>
+      <h2>Cloud-Native Full-Stack DevOps Project</h2>
+      <p>AWS EKS, Terraform, Jenkins, Docker, Prometheus, and Grafana in a production-like DevOps workflow.</p>
+    </a><a class="project-card" href="#cloud-chatbot">
       <div class="icon">☁</div>
       <h2>Cloud-Based Chatbot Deployment</h2>
       <p>Dockerized Node.js chatbot deployed on AWS ECS Fargate with ECR and ALB.</p>
@@ -453,7 +458,138 @@
     </a>
   </section>
 
-  <article class="project-shell" id="cloud-chatbot">
+  <article class="project-shell" id="municipal-complaint-system">
+    <div class="project-top">
+      <div class="term-dots">
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+      </div>
+      <span>cloud-native-ai-municipal-complaint-system/readme.md</span>
+    </div>
+
+    <div class="project-content">
+      <div class="project-hero">
+        <div>
+          <div class="eyebrow">Cloud-Native AI Platform</div>
+          <div class="project-title">Cloud-Native Full-Stack DevOps Project</div>
+          <p class="project-summary">
+            Designed and deployed a cloud-native Municipal Complaint Management System on AWS using modern DevOps practices. The infrastructure was provisioned with Terraform, while the application was containerized using Docker and orchestrated with Amazon EKS. Implemented an end-to-end CI/CD pipeline using Jenkins and GitHub Webhooks to automate Docker image builds, Amazon ECR pushes, and Kubernetes rolling deployments. Integrated Prometheus and Grafana for real-time monitoring and observability of cluster, node, and application metrics.
+          </p>
+          <div class="stack-tags">
+            <span class="stack-tag">AWS EKS</span>
+            <span class="stack-tag">AWS ECR</span>
+            <span class="stack-tag">EC2</span>
+            <span class="stack-tag">IAM</span>
+            <span class="stack-tag">VPC</span>
+            <span class="stack-tag">SNS</span>
+            <span class="stack-tag">Terraform</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">Kubernetes</span>
+            <span class="stack-tag">Jenkins</span>
+            <span class="stack-tag">GitHub</span>
+            <span class="stack-tag">Prometheus</span>
+            <span class="stack-tag">Grafana</span>
+            <span class="stack-tag">Python Flask</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">Linux</span>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="video-label">Cloud-Native Deployment Walkthrough Video</div>
+          <iframe
+            width="100%"
+            height="500"
+            src="https://www.youtube.com/embed/eHXwFFH2Gis?rel=0&amp;modestbranding=1"
+            title="Cloud-Native Full-Stack DevOps Project walkthrough"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <div class="video-actions">
+            <a href="https://youtu.be/eHXwFFH2Gis" target="_blank" rel="noopener noreferrer">Open video on YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <section class="detail-panel">
+          <h3>Objective</h3>
+          <p>To build a production-like, cloud-native complaint management platform that combines AWS infrastructure, Kubernetes orchestration, automated delivery, and observability into one complete DevOps workflow.</p>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Features</h3>
+          <ul>
+            <li>Provisioned AWS infrastructure using Terraform and Infrastructure as Code practices.</li>
+            <li>Containerized the Python Flask application with Docker and pushed images to Amazon ECR.</li>
+            <li>Orchestrated application workloads on Amazon EKS using Kubernetes rolling deployments.</li>
+            <li>Automated CI/CD with Jenkins and GitHub Webhooks for build, push, and deployment stages.</li>
+            <li>Integrated Prometheus and Grafana for cluster, node, and application observability.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Architecture</h3>
+          <div class="architecture">
+            <span class="node">GitHub Push</span><span class="arrow">-&gt;</span>
+            <span class="node">Webhook</span><span class="arrow">-&gt;</span>
+            <span class="node">Jenkins</span><span class="arrow">-&gt;</span>
+            <span class="node">Docker Build</span><span class="arrow">-&gt;</span>
+            <span class="node">Amazon ECR</span><span class="arrow">-&gt;</span>
+            <span class="node">Amazon EKS</span><span class="arrow">-&gt;</span>
+            <span class="node">Prometheus + Grafana</span>
+          </div>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Cloud Infrastructure</h3>
+          <ul>
+            <li>Used Terraform to define and provision AWS networking, IAM, compute, and Kubernetes resources.</li>
+            <li>Designed the deployment around AWS services including EKS, ECR, EC2, IAM, VPC, and SNS.</li>
+            <li>Connected the application with PostgreSQL for persistent complaint management data.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>CI/CD Workflow</h3>
+          <ul>
+            <li>GitHub Webhooks trigger Jenkins automatically after code changes.</li>
+            <li>Jenkins builds the Docker image, pushes it to Amazon ECR, and applies Kubernetes updates.</li>
+            <li>Kubernetes rolling deployments keep the release process controlled and repeatable.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Monitoring</h3>
+          <ul>
+            <li>Prometheus collects real-time metrics from the Kubernetes cluster, nodes, and application workloads.</li>
+            <li>Grafana dashboards visualize operational health and support quick troubleshooting.</li>
+            <li>The observability layer demonstrates production-style monitoring for cloud-native deployments.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Key Learnings</h3>
+          <ul>
+            <li>Hands-on Infrastructure as Code with Terraform on AWS.</li>
+            <li>Containerization and registry workflows with Docker and Amazon ECR.</li>
+            <li>Kubernetes orchestration with Amazon EKS in a production-like setup.</li>
+            <li>CI/CD automation using Jenkins, GitHub Webhooks, and rolling deployments.</li>
+            <li>Monitoring and observability using Prometheus and Grafana.</li>
+          </ul>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Author</h3>
+          <p>Alok Singh</p>
+        </section>
+      </div>
+    </div>
+  </article>
+  <article class="project-shell" id="cloud-chatbot" style="margin-top:3rem;">
     <div class="project-top">
       <div class="term-dots">
         <span class="term-dot"></span>
